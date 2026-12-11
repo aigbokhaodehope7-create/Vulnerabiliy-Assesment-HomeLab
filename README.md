@@ -1,4 +1,5 @@
-Enterprise Vulnerability Assessment Lab Project
+
+Enterprise Vulnerability Assessment Lab
 
 14-Day Professional Vulnerability Assessment | Risk Analysis | Remediation | Retesting
 
@@ -6,295 +7,590 @@ Enterprise Vulnerability Assessment Lab Project
 "Duration" (https://img.shields.io/badge/Duration-14%20Days-orange)
 "Level" (https://img.shields.io/badge/Level-Beginner%20to%20Intermediate-green)
 "Focus" (https://img.shields.io/badge/Focus-Defensive%20Security-red)
+"Environment" (https://img.shields.io/badge/Environment-Virtualized%20Lab-purple)
+
+---
 
 1. Project Overview
 
-This repository documents a hands-on, 14-day Enterprise Vulnerability Assessment Lab designed to simulate the responsibilities of a Junior Vulnerability Assessment Analyst working in an enterprise IT environment.
+The Enterprise Vulnerability Assessment Lab is a structured, 14-day practical cybersecurity project designed to simulate the responsibilities of a Junior Vulnerability Assessment Analyst working within an enterprise IT environment.
 
-The project focuses on identifying security weaknesses across network infrastructure, Windows and Linux endpoints, web applications, APIs, Active Directory, databases, and container environments.
+The project focuses on identifying, validating, analyzing, prioritizing, and remediating security weaknesses across multiple technology environments, including:
 
-Rather than relying solely on automated vulnerability scanner results, this project follows a structured assessment methodology involving asset discovery, vulnerability identification, manual validation, risk analysis, remediation, and retesting.
+- Network infrastructure.
+- Windows and Linux endpoints.
+- Web applications.
+- APIs.
+- Active Directory.
+- Database systems.
+- Container environments.
+- Cloud and infrastructure configurations.
 
-The ultimate objective is to demonstrate practical vulnerability management skills through technical evidence, assessment reports, remediation records, and professional documentation.
+Unlike basic vulnerability scanning exercises, this project emphasizes the complete vulnerability assessment lifecycle.
+
+The assessment process involves asset discovery, vulnerability identification, manual validation, risk analysis, remediation planning, implementation, and retesting.
+
+All activities are documented with technical evidence, assessment reports, remediation records, and professional security documentation.
+
+Primary Objective:
+
+To develop and demonstrate practical vulnerability assessment and vulnerability management skills through an evidence-based enterprise laboratory project.
+
+---
 
 2. Project Objectives
 
-- Discover and document assets within an authorized laboratory environment.
-- Identify exposed network services and potential security weaknesses.
-- Conduct vulnerability assessments using Nessus and Greenbone/OpenVAS.
-- Assess Windows and Linux endpoint security configurations.
-- Evaluate web application and API security.
-- Review Active Directory identity configurations and privilege risks.
-- Assess database and container security configurations.
-- Research CVEs and interpret CVSS severity ratings.
-- Distinguish confirmed vulnerabilities from false positives and informational findings.
-- Recommend appropriate remediation measures.
-- Verify remediation through follow-up scans and configuration checks.
-- Produce professional technical reports and an executive summary.
+The project aims to achieve the following objectives:
+
+Asset Discovery and Enumeration
+
+- Identify and document laboratory assets.
+- Discover active hosts, IP addresses, and exposed network services.
+- Establish an assessment scope and asset inventory.
+
+Vulnerability Identification
+
+- Conduct network vulnerability assessments.
+- Assess Windows and Linux security configurations.
+- Perform web application and API security assessments.
+- Evaluate Active Directory security configurations.
+- Examine database and container security.
+
+Vulnerability Analysis
+
+- Research vulnerabilities using CVE databases.
+- Interpret CVSS scores and severity ratings.
+- Validate automated scanner findings.
+- Identify false positives and informational findings.
+- Evaluate vulnerabilities based on technical and business risk.
+
+Remediation and Verification
+
+- Develop remediation recommendations.
+- Apply corrective security configurations.
+- Perform follow-up assessments.
+- Compare before-and-after evidence.
+- Document residual risks.
+
+Professional Documentation
+
+- Maintain a vulnerability register.
+- Produce technical assessment reports.
+- Prepare an executive summary.
+- Document remediation activities.
+- Develop a final project presentation.
+
+---
 
 3. Laboratory Architecture
 
-The project uses a virtualized cybersecurity laboratory built around VirtualBox.
+The project uses a virtualized cybersecurity environment built with Oracle VirtualBox.
 
-Lab environment
+3.1 Laboratory Infrastructure
 
 System| Purpose| Example IP
 Kali Linux| Vulnerability assessment workstation| 192.168.56.102
 Windows Server 2019| Active Directory and DNS| 192.168.56.115
 Windows 10| Endpoint security assessment| 192.168.56.116
 Ubuntu Server| Linux assessment and scanner management| 192.168.56.121
-Docker test host| Vulnerable web/API and container testing| Lab-assigned IP
+Docker Test Host| Vulnerable web applications, APIs and containers| Lab-assigned IP
 
-Note: The IP addresses are illustrative laboratory addresses. Actual addresses should be documented according to the configured environment.
+Note: IP addresses are illustrative. Actual addresses will be documented according to the configured laboratory environment.
 
-Wazuh and Splunk may also be used to observe security events generated during authorized testing. Their telemetry provides supplementary security evidence and does not replace direct vulnerability validation.
+3.2 Supporting Security Infrastructure
+
+The laboratory may also incorporate:
+
+Technology| Purpose
+Wazuh| Endpoint security monitoring and event visibility
+Splunk| Security log analysis and investigation
+VirtualBox| Virtual machine management
+Docker| Containerized vulnerable applications
+
+Wazuh and Splunk provide supplementary monitoring capabilities during assessment activities. They do not replace direct vulnerability validation.
+
+---
 
 4. Tools and Technologies
 
-Tool| Purpose
-Kali Linux| Security assessment workstation
-Nmap| Host discovery, port scanning and service enumeration
-Nessus| Automated vulnerability scanning
-Greenbone/OpenVAS| Open-source vulnerability assessment
-Lynis| Linux security auditing
-PowerShell| Windows security configuration assessment
-Burp Suite| Web application traffic inspection
-OWASP ZAP| Web application security testing
-OWASP Juice Shop| Intentionally vulnerable web application
-Postman| API security testing
-OWASP crAPI| Vulnerable API testing environment
-BloodHound| Active Directory relationship analysis
-Trivy| Container image vulnerability scanning
-Checkov| Infrastructure-as-code security assessment
-NVD / CVE.org| Vulnerability research
-CISA KEV| Known exploited vulnerability research
-Wazuh| Security monitoring and endpoint visibility
-Splunk| Log analysis and security event investigation
+The project incorporates industry-recognized vulnerability assessment and security analysis tools.
+
+Category| Tools| Purpose
+Operating Systems| Kali Linux, Ubuntu, Windows Server| Assessment environments
+Network Discovery| Nmap| Host discovery and service enumeration
+Vulnerability Scanning| Nessus| Automated vulnerability assessment
+Vulnerability Scanning| Greenbone/OpenVAS| Open-source vulnerability scanning
+Linux Security| Lynis| Linux security auditing
+Windows Security| PowerShell| Windows configuration assessment
+Web Security| Burp Suite| HTTP traffic inspection and web testing
+Web Security| OWASP ZAP| Automated web application testing
+Vulnerable Applications| OWASP Juice Shop| Web application security assessment
+API Security| Postman| API request and response analysis
+API Security| OWASP crAPI| Vulnerable API assessment
+Active Directory| BloodHound| AD relationship and privilege analysis
+Container Security| Trivy| Container image vulnerability scanning
+IaC Security| Checkov| Infrastructure-as-code security assessment
+Vulnerability Research| NVD, CVE.org| CVE research
+Threat Intelligence| CISA KEV| Known exploited vulnerability research
+Security Monitoring| Wazuh| Endpoint monitoring
+SIEM| Splunk| Security event investigation
+
+---
 
 5. Fourteen-Day Assessment Roadmap
 
 The project is divided into 14 practical assessment phases.
 
-Day| Assessment Activity| Expected Deliverable
-01| Lab preparation, asset discovery and scope| Asset inventory and scope document
-02| Network vulnerability assessment| Network assessment report
-03| Linux host vulnerability assessment| Linux assessment report
-04| Windows host vulnerability assessment| Windows assessment report
-05| Nessus vulnerability scanning| Nessus scan report
-06| OpenVAS/Greenbone assessment| Scanner comparison report
-07| Web application vulnerability assessment| Web assessment report
-08| API vulnerability assessment| API security report
-09| Active Directory vulnerability assessment| AD assessment report
-10| Database vulnerability assessment| Database assessment report
-11| Container and cloud configuration assessment| Container/cloud report
-12| CVE research and risk analysis| Vulnerability risk register
-13| Remediation and verification| Remediation and retest report
-14| Final enterprise assessment and presentation| Final assessment portfolio
+Each phase has a defined objective and expected deliverable.
+
+Day| Assessment Phase| Expected Deliverable
+01| Laboratory Preparation, Scope and Asset Discovery| Lab architecture and asset inventory
+02| Network Discovery and Vulnerability Assessment| Network assessment report
+03| Linux Host Security Assessment| Linux security assessment
+04| Windows Host Security Assessment| Windows security assessment
+05| Nessus Vulnerability Scanning| Nessus scan report
+06| Greenbone/OpenVAS Assessment| OpenVAS report and scanner comparison
+07| Web Application Security Assessment| Web vulnerability assessment
+08| API Security Assessment| API security report
+09| Active Directory Security Assessment| AD security assessment
+10| Database Security Assessment| Database assessment report
+11| Container and Cloud Configuration Assessment| Container and configuration report
+12| CVE Research and Risk Prioritization| Vulnerability risk register
+13| Remediation and Retesting| Remediation and verification report
+14| Final Assessment and Documentation| Executive summary and final technical report
+
+---
 
 6. Vulnerability Assessment Methodology
 
-The project follows a structured vulnerability management workflow:
+The project follows a structured vulnerability management lifecycle.
 
-Discover → Validate → Prioritize → Remediate → Retest
+DISCOVER → IDENTIFY → VALIDATE → PRIORITIZE → REMEDIATE → RETEST
 
-Phase 1: Discovery
+6.1 Asset Discovery
 
-Identify systems, applications, services, IP addresses and exposed ports within the authorized scope.
+Identify systems, applications, network services, IP addresses, and exposed ports within the authorized laboratory scope.
 
-Phase 2: Vulnerability Identification
+Activities:
 
-Use Nessus, OpenVAS and other assessment tools to identify potential vulnerabilities and configuration weaknesses.
+- Host discovery.
+- Port scanning.
+- Service enumeration.
+- Asset identification.
+- Scope documentation.
 
-Phase 3: Validation
+Tools: Nmap, PowerShell.
 
-Investigate scanner findings, examine affected software versions and configurations, and determine whether reported vulnerabilities are genuinely present.
+6.2 Vulnerability Identification
 
-Phase 4: Risk Prioritization
+Identify potential vulnerabilities and security weaknesses across the laboratory infrastructure.
 
-Evaluate technical severity alongside exploitability, asset criticality, exposure and potential business impact.
+Activities:
 
-Phase 5: Remediation
+- Automated vulnerability scanning.
+- Operating system assessment.
+- Service vulnerability identification.
+- Application security testing.
+- Configuration review.
 
-Apply appropriate patches, configuration changes, access-control improvements and security hardening measures.
+Tools: Nessus, OpenVAS, Lynis, Burp Suite, OWASP ZAP.
 
-Phase 6: Retesting
+6.3 Vulnerability Validation
 
-Repeat relevant scans and configuration checks to establish whether the identified weaknesses have been successfully addressed.
+Investigate scanner results to determine whether reported vulnerabilities are genuinely present.
 
-7. Vulnerability Documentation
+Activities:
 
-Every validated finding should be documented using a consistent reporting structure.
+- Verify affected software versions.
+- Examine system configurations.
+- Review technical evidence.
+- Research associated CVEs.
+- Identify false positives.
+- Confirm affected assets.
 
-The findings register includes:
+6.4 Risk Analysis and Prioritization
 
-- Finding ID
-- Vulnerability title
-- Affected asset
-- Discovery method
-- CVE/CWE identifier, where applicable
-- CVSS score and vector
-- Severity classification
-- Technical evidence
-- Validation procedure
-- Potential business impact
-- Recommended remediation
-- Responsible owner and due date
-- Remediation status
-- Retest result and residual risk
+Evaluate the technical severity and potential business impact of validated vulnerabilities.
 
-Findings should be classified appropriately as confirmed vulnerabilities, potential findings, informational observations, false positives or not applicable.
+Assessment considerations:
+
+- CVSS score.
+- Exploitability.
+- Network exposure.
+- Asset criticality.
+- Known exploitation activity.
+- Confidentiality impact.
+- Integrity impact.
+- Availability impact.
+
+6.5 Remediation
+
+Develop and implement appropriate corrective actions.
+
+Examples:
+
+- Software patching.
+- Security configuration changes.
+- Access-control improvements.
+- Service hardening.
+- Removal of unnecessary services.
+- Permission corrections.
+- Container image updates.
+
+6.6 Retesting and Verification
+
+Repeat the original assessment to determine whether remediation was successful.
+
+Activities:
+
+- Rescan affected systems.
+- Repeat configuration checks.
+- Compare original and updated findings.
+- Capture verification evidence.
+- Update vulnerability status.
+- Document residual risks.
+
+---
+
+7. Vulnerability Documentation and Evidence Management
+
+Every validated finding must be documented using a standardized vulnerability reporting format.
+
+7.1 Vulnerability Finding Template
+
+Each finding should contain:
+
+Field| Description
+Finding ID| Unique vulnerability reference
+Vulnerability Title| Name of identified weakness
+Affected Asset| System or application affected
+Discovery Method| Tool or assessment procedure
+CVE/CWE| Associated vulnerability identifier
+CVSS Score| Technical severity score
+Severity| Critical, High, Medium, Low or Informational
+Technical Evidence| Supporting assessment evidence
+Validation| Procedure used to confirm the finding
+Business Impact| Potential organizational consequences
+Remediation| Recommended corrective action
+Responsible Owner| Assigned remediation owner
+Due Date| Target remediation date
+Status| Open, In Progress, Remediated or Accepted
+Retest Result| Verification outcome
+Residual Risk| Remaining risk after remediation
+
+7.2 Finding Classification
+
+Findings should be categorized appropriately:
+
+- Confirmed Vulnerability.
+- Potential Vulnerability.
+- Informational Observation.
+- False Positive.
+- Not Applicable.
+
+Only validated findings should be presented as confirmed vulnerabilities.
+
+---
 
 8. Risk Analysis and Prioritization
 
-CVSS is used as one input when assessing technical severity. Risk prioritization also considers:
+The project uses CVSS as a technical severity assessment mechanism while incorporating additional business and environmental considerations.
 
-- Exploitability.
-- Network exposure.
-- Asset importance.
-- Known exploitation activity.
-- Confidentiality, integrity and availability impact.
-- Existing security controls.
-- Potential business consequences.
+8.1 Severity Classification
 
-The objective is to identify which weaknesses require the most urgent attention rather than simply ranking findings by scanner severity.
+Severity| CVSS Range
+Critical| 9.0 – 10.0
+High| 7.0 – 8.9
+Medium| 4.0 – 6.9
+Low| 0.1 – 3.9
+None| 0.0
 
-9. Remediation and Verification
+8.2 Risk Assessment Considerations
 
-At least five validated findings should be selected for remediation during the project.
+Vulnerability prioritization considers:
 
-For each selected finding:
+1. Technical severity.
+2. Exploit availability.
+3. Known exploitation activity.
+4. Asset importance.
+5. Network exposure.
+6. Potential business impact.
+7. Existing security controls.
 
-1. Document the original vulnerability.
-2. Capture supporting evidence.
-3. Identify the recommended corrective action.
+The objective is to prioritize vulnerabilities based on actual organizational risk rather than relying exclusively on scanner severity ratings.
+
+---
+
+9. Remediation and Retesting
+
+A minimum of five validated findings will be selected for remediation during the project.
+
+Each remediation exercise must follow a documented verification process.
+
+Remediation Workflow
+
+1. Identify and document the vulnerability.
+2. Capture original technical evidence.
+3. Determine the appropriate corrective action.
 4. Back up relevant configurations where necessary.
-5. Apply the remediation.
+5. Implement the remediation.
 6. Record the changes made.
-7. Repeat the original assessment or configuration check.
-8. Compare before-and-after evidence.
-9. Update the finding status.
-10. Document any remaining risk.
+7. Repeat the original assessment.
+8. Capture updated technical evidence.
+9. Compare before-and-after results.
+10. Update the vulnerability register.
 
-A finding should not be marked as fixed without supporting verification evidence.
+Remediation Status
 
-10. Repository Structure
+Status| Meaning
+Open| Vulnerability identified but not remediated
+In Progress| Corrective action underway
+Remediated| Corrective action implemented
+Verified| Remediation successfully retested
+Partially Remediated| Some risk remains
+Risk Accepted| Authorized decision to retain the risk
 
-The repository is organized to make the assessment process easy to follow and independently review.
+A vulnerability must not be marked as successfully remediated without supporting verification evidence.
+
+---
+
+10. GitHub Repository Structure
+
+The repository follows a modular structure to make individual assessment activities easy to navigate, review, and reproduce.
 
 Enterprise-Vulnerability-Assessment-14-Days/
 │
 ├── README.md
 │
 ├── 01-Lab-Architecture/
+│   ├── README.md
 │   ├── network-diagram.png
-│   └── asset-inventory.xlsx
+│   ├── asset-inventory.xlsx
+│   └── assessment-scope.md
 │
 ├── 02-Network-Assessment/
+│   ├── README.md
 │   ├── nmap-results/
+│   ├── service-enumeration/
 │   └── report.pdf
 │
 ├── 03-Host-Assessment/
+│   ├── README.md
 │   ├── linux/
+│   │   ├── README.md
+│   │   ├── lynis-results/
+│   │   └── report.md
+│   │
 │   └── windows/
+│       ├── README.md
+│       ├── powershell-results/
+│       └── report.md
 │
 ├── 04-Nessus-Assessment/
+│   ├── README.md
+│   ├── scan-results/
+│   ├── vulnerability-evidence/
+│   └── report.pdf
 │
 ├── 05-OpenVAS-Assessment/
+│   ├── README.md
+│   ├── scan-results/
+│   └── report.pdf
 │
-├── 06-Web-Application/
+├── 06-Web-Application-Assessment/
+│   ├── README.md
+│   ├── burp-suite/
+│   ├── zap-results/
+│   └── report.md
 │
-├── 07-API-Assessment/
+├── 07-API-Security-Assessment/
+│   ├── README.md
+│   ├── postman-collections/
+│   ├── crapi-results/
+│   └── report.md
 │
-├── 08-Active-Directory/
+├── 08-Active-Directory-Assessment/
+│   ├── README.md
+│   ├── bloodhound-results/
+│   └── report.md
 │
 ├── 09-Database-Assessment/
+│   ├── README.md
+│   ├── configuration-review/
+│   └── report.md
 │
-├── 10-Container-Cloud/
+├── 10-Container-Cloud-Assessment/
+│   ├── README.md
+│   ├── trivy-results/
+│   ├── checkov-results/
+│   └── report.md
 │
 ├── 11-Risk-Analysis/
-│   └── risk-register.xlsx
+│   ├── README.md
+│   ├── risk-register.xlsx
+│   ├── cve-research/
+│   └── prioritization-report.md
 │
-├── 12-Remediation/
-│   └── before-after-evidence/
+├── 12-Remediation-and-Retesting/
+│   ├── README.md
+│   ├── remediation-records/
+│   ├── before-evidence/
+│   ├── after-evidence/
+│   └── retest-report.md
 │
 └── 13-Final-Report/
+    ├── README.md
     ├── executive-summary.pdf
-    ├── technical-report.pdf
-    └── presentation.pdf
+    ├── technical-assessment-report.pdf
+    └── project-presentation.pdf
+
+Each major directory should contain a README.md explaining:
+
+- Assessment objective.
+- Scope of the assessment.
+- Tools used.
+- Assessment methodology.
+- Procedures performed.
+- Technical findings.
+- Evidence collected.
+- Recommendations.
+- Assessment results.
+
+---
 
 11. Expected Project Deliverables
 
-At the completion of the project, the portfolio is expected to contain:
+At the end of the 14-day project, the repository should contain the following documentation and evidence.
 
-- Laboratory architecture and network diagram.
-- Asset inventory and assessment scope.
-- Network discovery and service enumeration results.
-- Linux and Windows security assessment reports.
-- Nessus vulnerability assessment report.
-- OpenVAS vulnerability assessment report.
-- Nessus versus OpenVAS comparison.
-- Web application security assessment.
-- API security assessment.
-- Active Directory assessment.
-- Database security assessment.
-- Container security assessment.
-- CVE research and vulnerability risk register.
-- Evidence-backed remediation records.
-- Before-and-after retesting evidence.
-- Executive summary.
-- Final technical assessment report.
-- Project presentation.
+No.| Deliverable
+01| Laboratory architecture and network diagram
+02| Assessment scope and asset inventory
+03| Network discovery and enumeration report
+04| Linux security assessment
+05| Windows security assessment
+06| Nessus vulnerability assessment
+07| OpenVAS vulnerability assessment
+08| Nessus versus OpenVAS comparison
+09| Web application security assessment
+10| API security assessment
+11| Active Directory security assessment
+12| Database security assessment
+13| Container security assessment
+14| CVE research documentation
+15| Vulnerability risk register
+16| Remediation records
+17| Before-and-after retesting evidence
+18| Executive summary
+19| Final technical assessment report
+20| Project presentation
 
-12. Learning Outcomes and Professional Skills
+---
 
-This project is designed to demonstrate practical competencies relevant to:
+12. Learning Outcomes and Professional Competencies
+
+This project is designed to demonstrate practical competencies relevant to the following cybersecurity roles:
 
 - Junior Vulnerability Assessment Analyst.
 - Vulnerability Management Analyst.
 - Junior Security Analyst.
 - SOC Analyst.
-- Penetration Testing Intern.
 - Information Security Analyst.
+- Penetration Testing Intern.
 
-The key competencies include network scanning, endpoint security assessment, vulnerability management, CVE research, risk analysis, remediation verification, technical documentation and security reporting.
+Technical Competencies
 
-13. Security and Ethical Considerations
+- Network discovery and enumeration.
+- Vulnerability scanning.
+- Windows and Linux security assessment.
+- Web application security testing.
+- API security assessment.
+- Active Directory security analysis.
+- CVE and CVSS research.
+- Vulnerability validation.
+- Risk prioritization.
+- Security remediation.
+- Retesting and verification.
 
-This project is conducted exclusively within an authorized laboratory environment.
+Professional Competencies
 
-- Only assess systems you own or have explicit permission to test.
-- Do not scan public IP ranges or unauthorized third-party infrastructure.
-- Keep intentionally vulnerable applications isolated.
-- Use synthetic accounts and test data.
-- Do not publish passwords, API keys, tokens or private certificates.
-- Sanitize internal IP addresses, hostnames and sensitive infrastructure details before publishing evidence.
-- Use non-destructive testing procedures.
-
-14. Project Status
-
-This repository serves as the documentation and evidence base for the 14-day practical assessment.
-
-Individual activities and deliverables should be marked complete only after the relevant assessment has been performed and supporting evidence has been added.
-
-15. References and Learning Resources
-
-- "NIST National Vulnerability Database" (https://nvd.nist.gov/)
-- "CVE Program" (https://www.cve.org/)
-- "CISA Known Exploited Vulnerabilities Catalog" (https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
-- "OWASP Top 10" (https://owasp.org/www-project-top-ten/)
-- "OWASP API Security" (https://owasp.org/www-project-api-security/)
-- "Greenbone Documentation" (https://greenbone.github.io/docs/)
-- "Trivy Documentation" (https://trivy.dev/)
-- "Checkov Documentation" (https://www.checkov.io/)
+- Technical documentation.
+- Vulnerability reporting.
+- Evidence management.
+- Risk communication.
+- Remediation tracking.
+- Executive reporting.
+- Security assessment methodology.
 
 ---
 
-Project Philosophy
+13. Security and Ethical Considerations
 
-A professional vulnerability assessment is not about running scanners and copying their results into a report.
+All assessment activities must be conducted within an authorized laboratory environment.
 
-It is about understanding the environment, identifying weaknesses, validating findings, evaluating business risk, recommending corrective actions and proving that remediation has worked.
+The following principles apply:
 
-Discover. Validate. Prioritize. Remediate. Retest.
+- Only assess systems owned by you or for which you have explicit authorization.
+- Do not scan public IP ranges or unauthorized third-party infrastructure.
+- Keep vulnerable applications isolated from production networks.
+- Use synthetic accounts and test data.
+- Never publish passwords, API keys, access tokens, or private certificates.
+- Sanitize internal IP addresses, hostnames, and sensitive infrastructure information before publishing evidence.
+- Use non-destructive testing procedures.
+- Maintain backups before making configuration changes.
 
-Authorized laboratory use only. Evidence should be sanitized before public distribution.
+---
+
+14. Project Progress and Completion Tracking
+
+The repository serves as the central documentation and evidence base for the 14-day assessment.
+
+Each assessment phase should be marked complete only after the corresponding activities have been performed and supporting evidence has been documented.
+
+Phase| Status
+Laboratory Preparation| Pending
+Network Assessment| Pending
+Linux Assessment| Pending
+Windows Assessment| Pending
+Nessus Assessment| Pending
+OpenVAS Assessment| Pending
+Web Application Assessment| Pending
+API Assessment| Pending
+Active Directory Assessment| Pending
+Database Assessment| Pending
+Container and Cloud Assessment| Pending
+Risk Analysis| Pending
+Remediation and Retesting| Pending
+Final Reporting| Pending
+
+Project status should be updated as practical work progresses.
+
+---
+
+15. References and Learning Resources
+
+The following resources provide technical documentation and reference materials for the assessment.
+
+Resource| Purpose
+"NIST National Vulnerability Database" (https://nvd.nist.gov/)| Vulnerability research
+"CVE Program" (https://www.cve.org/)| CVE identification
+"CISA Known Exploited Vulnerabilities" (https://www.cisa.gov/known-exploited-vulnerabilities-catalog)| Exploitation intelligence
+"OWASP Top 10" (https://owasp.org/www-project-top-ten/)| Web application security
+"OWASP API Security" (https://owasp.org/www-project-api-security/)| API security testing
+"Greenbone Documentation" (https://greenbone.github.io/docs/)| OpenVAS guidance
+"Trivy Documentation" (https://trivy.dev/)| Container vulnerability scanning
+"Checkov Documentation" (https://www.checkov.io/)| Infrastructure security
+"Nessus Documentation" (https://docs.tenable.com/)| Vulnerability scanning
+
+---
+
+16. Project Philosophy
+
+A professional vulnerability assessment is not simply about running automated scanners and copying their results into a report.
+
+It requires understanding the environment, identifying weaknesses, validating findings, evaluating business risk, recommending corrective actions, and demonstrating that remediation has been successful.
+
+The quality of an assessment is determined not only by the vulnerabilities discovered but also by the accuracy of the analysis, the relevance of the recommendations, and the evidence supporting the final conclusions.
+
+DISCOVER. IDENTIFY. VALIDATE. PRIORITIZE. REMEDIATE. RETEST.
+
+Authorized Laboratory Use Only.
